@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My game profile</title>
+    <style>
+        body {
+            background-color: aquamarine;
+            color: black;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            text-align: center;
+        }
+        h1 {
+            color: silver;
+        }
+        button {
+            color: red;
+            background-color: aqua;
+            padding: 15px;
+            border-radius: 16px;
+            cursor: crosshair;
+        }
+        div {
+            border: 15px;
+            color: skyblue;
+            background-color: silver;
+        }
+    </style>
+</head>
+<body>
+    <h1>My Game Profile</h1>
+    <button onclick="showprofile()">Show Profile</button>
+    <div>Name: <span id="name"></span></div>
+    <div>Score: <span id="score"></span></div>
+    <div>Top Score: <span id="topscore"></span></div>
+    <div>Rank: <span id="rank"></span></div>
+    <div>Greeting: <span id="greeting"></span></div>
+    <div>Stars: <span id="stars"></span></div>
+    <div>Bonus Level: <span id="bonuslevel"></span></div>
+    <div>Team Name: <span id="teamname"></span></div>
+    <script>
+        function showprofile() {
+            let name ="Paarth Swarnakar";
+            let score =99;
+            let highscore =100;
+            let bonus =null;
+            let team;
+            let istopscore=score==highscore;
+            let rank;
+            if(score >= 80) {
+                rank="gold";
+            }else if (score >= 50) {
+                rank="silver";
+            }else {
+                rank="bronze";
+            }
+            let hour =new Date().getHours();
+            let greeting
+            if (hour < 12) {
+                greeting="Good Morning";
+            }else if (hour < 17) {
+                greeting="Good Afternoon";
+            }else {
+                greeting="Good Evening";
+            }
+            let stars ="";
+            let count =0;
+            while (count < 5) {
+                stars= stars + " *";
+                count=count + 1;
+            }
+            document.getElementById(name).innerHTML=name;
+            document.getElementById(score).innerHTML=score;
+            document.getElementById(topscore).innerHTML=topscore;
+            document.getElementById(rank).innerHTML=rank;
+            document.getElementById(greeting).innerHTML=greeting;
+            document.getElementById(stars).innerHTML=stars;
+            document.getElementById(bonuslevel).innerHTML=bonus;
+            document.getElementById(teamname).innerHTML=team;
+        }
+    </script>
+</body>
+</html>
+<!--
+3) Style the webpage.
+
+a) Style the `body` with font, background, text alignment, and padding.
+
+b) Style the heading using `h1`.
+
+c) Style the button with colour, padding, border radius, and cursor.
+
+d) Style each `div` as a profile detail box.
+
+-->
